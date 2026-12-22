@@ -164,7 +164,7 @@ jobs:
           elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             TAG="${GITHUB_REF#refs/tags/}"
             gh release delete "${TAG}" --cleanup-tag --yes || true
-            while git fetch --tags --prune-tags; git tag -l | grep "^${TAG}$"; do
+            while git fetch --tags --prune --prune-tags; git tag -l | grep "^${TAG}$"; do
               sleep 2;
             done
             gh release create "${TAG}" \
